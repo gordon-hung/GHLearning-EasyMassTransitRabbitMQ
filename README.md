@@ -1,23 +1,53 @@
-# GHLearning-EasyMassTransitRabbitMQ
+# ghlearning-easymasstransitrabbitmq
 
-[![.NET](https://github.com/gordon-hung/GHLearning-EasyMassTransitRabbitMQ/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/GHLearning-EasyMassTransitRabbitMQ/actions/workflows/dotnet.yml)
+[![.NET](https://github.com/gordon-hung/ghlearning-easymasstransitrabbitmq/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easymasstransitrabbitmq/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easymasstransitrabbitmq)
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/GHLearning-EasyMassTransitRabbitMQ)
+**English** | [繁體中文](README.zh-TW.md)
 
-RabbitMQ is an open-source message broker software that implements the Advanced Message Queuing Protocol (AMQP). It is written in the Erlang programming language and is built on the Open Telecom Platform framework for clustering and failover.
+Samples of the main **RabbitMQ** messaging patterns built with **MassTransit** (pinned to 8.x, the last Apache-2.0 release).
 
-RabbitMQ can be used to decouple and distribute systems by sending messages between them. It supports a variety of messaging patterns, including point-to-point, publish/subscribe, and request/response.
+RabbitMQ is an open-source message broker that implements the Advanced Message Queuing Protocol (AMQP). It is written in Erlang and built on the Open Telecom Platform for clustering and failover. It decouples and distributes systems by sending messages between them, and supports point-to-point, publish/subscribe and request/response messaging. It offers routing, reliable delivery and message persistence, plus a management UI and plugins for monitoring brokers, queues and connections.
 
-RabbitMQ provides features such as routing, reliable delivery, and message persistence. It also has a built-in management interface that allows for monitoring and management of the broker, queues, and connections. Additionally, it supports various plugins, such as the RabbitMQ Management Plugin, that provide additional functionality.
+## Exchange types
 
-## RabbitMQ Type
+- **direct** - routes on an exact routing-key match.
+- **fanout** - broadcasts to every bound queue, regardless of the routing key.
+- **headers** - routes on message headers.
+- **topic** - routes on routing-key patterns with wildcards.
 
-- direct：精確匹配路由鍵。
-- fanout：將消息廣播給所有綁定的隊列，無論路由鍵為何。
-- headers：根據消息的標頭進行路由。
-- topic：根據路由鍵模式進行模糊匹配，支持通配符。
+## Samples
 
-## MassTransit.RabbitMQ
+Each pattern has a **Client** (Web API that publishes), a **Server** (consumers) and a **Message** contract project.
 
-- [RabbitMQ Transport](https://masstransit.io/documentation/transports/rabbitmq/)
-- [Exceptions](https://masstransit.io/documentation/concepts/exceptions/)
+| Folder | Pattern | What happens |
+|---|---|---|
+| `src/direct` | Direct exchange | `POST /api/Orders` publishes an `OrderMessage`; the routing key is the order status, and one queue per status (`Pending`, `Processing`, `Shipped`, `Delivered`, `Completed`) consumes it. |
+| `src/fanout` | Fanout exchange | `POST /api/Login` publishes a `LoginMessage`; both the login-alert and the login-record consumers receive it. |
+| `src/topic` | Topic exchange | `POST /api/Notifications/Group`, `/Personal` or `/Public` publishes notifications; queues bind to `Group.*`, `Personal.*`, `Public.*`. |
+| `src/requestResponse` | Request / response | `POST /api/RequestResponse` sends a request and awaits the consumer's response. |
+| `src/fault` | Retries and faults | `POST /api/Fault/Deposit/Form` sends a message whose consumer fails; after incremental retries a `Fault<T>` consumer handles it. |
+| `src/GHLearning.EasyMassTransitRabbitMQ.ServiceDefaults` | Shared | RabbitMQ connection factory and DI helpers. |
+
+Consumers use incremental message retry (`UseMessageRetry`).
+
+## Getting started
+
+Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and RabbitMQ (for example `docker run -d -p 5672:5672 -p 15672:15672 rabbitmq:3-management`, or [ghlearning-easydocker](https://github.com/gordon-hung/ghlearning-easydocker)).
+
+```bash
+dotnet build
+# in two terminals, e.g. the direct sample
+dotnet run --project src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectServer
+dotnet run --project src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectClient
+```
+
+Watch exchanges and queues in the management UI at `http://localhost:15672`.
+
+## MassTransit.RabbitMQ references
+
+- [RabbitMQ transport](https://masstransit.io/documentation/transports/rabbitmq)
+- [Exceptions](https://masstransit.io/documentation/concepts/exceptions)
+
+## For AI agents
+
+See [AGENTS.md](AGENTS.md) for repository conventions and commands.
