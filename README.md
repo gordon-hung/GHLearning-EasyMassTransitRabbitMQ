@@ -43,6 +43,14 @@ dotnet run --project src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectClient
 
 Watch exchanges and queues in the management UI at `http://localhost:15672`.
 
+## Tests
+
+```bash
+dotnet test
+```
+
+The tests are isolated and need neither RabbitMQ nor Docker: each app runs on an in-memory test server, messages go through the MassTransit in-memory test harness, and the RabbitMQ exchanges, queues and routing keys are verified from the bus configuration without connecting.
+
 ## MassTransit.RabbitMQ references
 
 - [RabbitMQ transport](https://masstransit.io/documentation/transports/rabbitmq)

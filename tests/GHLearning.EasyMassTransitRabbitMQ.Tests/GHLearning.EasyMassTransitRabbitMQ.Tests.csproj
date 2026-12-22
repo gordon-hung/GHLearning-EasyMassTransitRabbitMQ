@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RunSettingsFilePath>$(MSBuildProjectDirectory)/coverlet.runsettings</RunSettingsFilePath>
+    <!-- xUnit 測試不需要 ConfigureAwait(false)（與 xUnit1030 衝突） -->
+    <NoWarn>$(NoWarn);CA2007</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="10.1.1" />
+    <PackageReference Include="JunitXml.TestLogger" Version="8.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="NSubstitute" Version="6.2.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GHLearning.EasyMassTransitRabbitMQ.ServiceDefaults\GHLearning.EasyMassTransitRabbitMQ.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\src\direct\GHLearning.EasyMassTransitRabbitMQ.DirectClient\GHLearning.EasyMassTransitRabbitMQ.DirectClient.csproj" />
+    <ProjectReference Include="..\..\src\direct\GHLearning.EasyMassTransitRabbitMQ.DirectServer\GHLearning.EasyMassTransitRabbitMQ.DirectServer.csproj" />
+    <ProjectReference Include="..\..\src\fanout\GHLearning.EasyMassTransitRabbitMQ.FanoutClient\GHLearning.EasyMassTransitRabbitMQ.FanoutClient.csproj" />
+    <ProjectReference Include="..\..\src\fanout\GHLearning.EasyMassTransitRabbitMQ.FanoutServer\GHLearning.EasyMassTransitRabbitMQ.FanoutServer.csproj" />
+    <ProjectReference Include="..\..\src\fault\GHLearning.EasyMassTransitRabbitMQ.FaultClient\GHLearning.EasyMassTransitRabbitMQ.FaultClient.csproj" />
+    <ProjectReference Include="..\..\src\fault\GHLearning.EasyMassTransitRabbitMQ.FaultServer\GHLearning.EasyMassTransitRabbitMQ.FaultServer.csproj" />
+    <ProjectReference Include="..\..\src\requestResponse\GHLearning.EasyMassTransitRabbitMQ.RequestResponseClient\GHLearning.EasyMassTransitRabbitMQ.RequestResponseClient.csproj" />
+    <ProjectReference Include="..\..\src\requestResponse\GHLearning.EasyMassTransitRabbitMQ.RequestResponseServer\GHLearning.EasyMassTransitRabbitMQ.RequestResponseServer.csproj" />
+    <ProjectReference Include="..\..\src\topic\GHLearning.EasyMassTransitRabbitMQ.TopicClient\GHLearning.EasyMassTransitRabbitMQ.TopicClient.csproj" />
+    <ProjectReference Include="..\..\src\topic\GHLearning.EasyMassTransitRabbitMQ.TopicServer\GHLearning.EasyMassTransitRabbitMQ.TopicServer.csproj" />
+  </ItemGroup>
+
+</Project>

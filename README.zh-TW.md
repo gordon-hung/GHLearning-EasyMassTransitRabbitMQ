@@ -43,6 +43,14 @@ dotnet run --project src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectClient
 
 可在 `http://localhost:15672` 的管理介面觀察 exchange 與佇列。
 
+## 測試
+
+```bash
+dotnet test
+```
+
+測試完全隔離，不需要 RabbitMQ 或 Docker：各應用程式以記憶體內的測試伺服器執行，訊息走 MassTransit in-memory test harness，RabbitMQ 的 exchange、佇列與路由鍵則直接從 bus 設定驗證，不會建立連線。
+
 ## MassTransit.RabbitMQ 參考資料
 
 - [RabbitMQ Transport](https://masstransit.io/documentation/transports/rabbitmq)
