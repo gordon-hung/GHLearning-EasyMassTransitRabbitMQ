@@ -1,6 +1,0 @@
-@GHLearning.EasyMassTransitRabbitMQ.TopicClient_HostAddress = http://localhost:5152
-
-GET {{GHLearning.EasyMassTransitRabbitMQ.TopicClient_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

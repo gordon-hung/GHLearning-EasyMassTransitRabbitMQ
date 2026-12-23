@@ -1,6 +1,6 @@
-# ghlearning-easymasstransitrabbitmq
+# ghlearning-masstransit-rabbitmq-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-easymasstransitrabbitmq/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easymasstransitrabbitmq/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easymasstransitrabbitmq)
+[![.NET](https://github.com/gordon-hung/ghlearning-masstransit-rabbitmq-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-masstransit-rabbitmq-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-masstransit-rabbitmq-sample)
 
 [English](README.md) | **繁體中文**
 
@@ -26,7 +26,7 @@ RabbitMQ 是實作 AMQP（Advanced Message Queuing Protocol）的開源訊息代
 | `src/topic` | Topic exchange | `POST /api/Notifications/Group`、`/Personal`、`/Public` 發佈通知；佇列分別綁定 `Group.*`、`Personal.*`、`Public.*`。 |
 | `src/requestResponse` | 請求／回應 | `POST /api/RequestResponse` 送出請求並等待 consumer 回應。 |
 | `src/fault` | 重試與錯誤 | `POST /api/Fault/Deposit/Form` 送出會讓 consumer 失敗的訊息，經遞增重試後由 `Fault<T>` consumer 處理。 |
-| `src/GHLearning.EasyMassTransitRabbitMQ.ServiceDefaults` | 共用 | RabbitMQ 連線 factory 與 DI 輔助方法。 |
+| `src/GHLearning.MassTransitRabbitMQSample.ServiceDefaults` | 共用 | RabbitMQ 連線 factory 與 DI 輔助方法。 |
 
 Consumer 皆使用遞增式訊息重試（`UseMessageRetry`）。
 
@@ -37,8 +37,8 @@ Consumer 皆使用遞增式訊息重試（`UseMessageRetry`）。
 ```bash
 dotnet build
 # 開兩個終端機，例如 direct 範例
-dotnet run --project src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectServer
-dotnet run --project src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectClient
+dotnet run --project src/direct/GHLearning.MassTransitRabbitMQSample.DirectServer
+dotnet run --project src/direct/GHLearning.MassTransitRabbitMQSample.DirectClient
 ```
 
 可在 `http://localhost:15672` 的管理介面觀察 exchange 與佇列。

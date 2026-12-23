@@ -1,0 +1,6 @@
+@GHLearning.MassTransitRabbitMQSample.DirectServer_HostAddress = http://localhost:5261
+
+GET {{GHLearning.MassTransitRabbitMQSample.DirectServer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

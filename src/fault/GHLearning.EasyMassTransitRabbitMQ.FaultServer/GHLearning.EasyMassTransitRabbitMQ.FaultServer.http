@@ -1,6 +1,0 @@
-@GHLearning.EasyMassTransitRabbitMQ.FaultServer_HostAddress = http://localhost:5202
-
-GET {{GHLearning.EasyMassTransitRabbitMQ.FaultServer_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

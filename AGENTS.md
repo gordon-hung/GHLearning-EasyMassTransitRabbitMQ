@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-easymasstransitrabbitmq**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-masstransit-rabbitmq-sample**.
 
 ## Read the README first
 
@@ -15,28 +15,28 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-easymasstransitrabbitmq`
-- Solution: `GHLearning.EasyMassTransitRabbitMQ.sln`
+- GitHub: `gordon-hung/ghlearning-masstransit-rabbitmq-sample`
+- Solution: `GHLearning.MassTransitRabbitMQSample.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
 - Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.EasyMassTransitRabbitMQ.ServiceDefaults/GHLearning.EasyMassTransitRabbitMQ.ServiceDefaults.csproj` (library/app)
-  - `src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectClient/GHLearning.EasyMassTransitRabbitMQ.DirectClient.csproj` (web)
-  - `src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectMessage/GHLearning.EasyMassTransitRabbitMQ.DirectMessage.csproj` (library/app)
-  - `src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectServer/GHLearning.EasyMassTransitRabbitMQ.DirectServer.csproj` (web)
-  - `src/fanout/GHLearning.EasyMassTransitRabbitMQ.FanoutClient/GHLearning.EasyMassTransitRabbitMQ.FanoutClient.csproj` (web)
-  - `src/fanout/GHLearning.EasyMassTransitRabbitMQ.FanoutMessage/GHLearning.EasyMassTransitRabbitMQ.FanoutMessage.csproj` (library/app)
-  - `src/fanout/GHLearning.EasyMassTransitRabbitMQ.FanoutServer/GHLearning.EasyMassTransitRabbitMQ.FanoutServer.csproj` (web)
-  - `src/fault/GHLearning.EasyMassTransitRabbitMQ.FaultClient/GHLearning.EasyMassTransitRabbitMQ.FaultClient.csproj` (web)
-  - `src/fault/GHLearning.EasyMassTransitRabbitMQ.FaultMessage/GHLearning.EasyMassTransitRabbitMQ.FaultMessage.csproj` (library/app)
-  - `src/fault/GHLearning.EasyMassTransitRabbitMQ.FaultServer/GHLearning.EasyMassTransitRabbitMQ.FaultServer.csproj` (web)
-  - `src/requestResponse/GHLearning.EasyMassTransitRabbitMQ.RequestResponseClient/GHLearning.EasyMassTransitRabbitMQ.RequestResponseClient.csproj` (web)
-  - `src/requestResponse/GHLearning.EasyMassTransitRabbitMQ.RequestResponseMessage/GHLearning.EasyMassTransitRabbitMQ.RequestResponseMessage.csproj` (library/app)
-  - `src/requestResponse/GHLearning.EasyMassTransitRabbitMQ.RequestResponseServer/GHLearning.EasyMassTransitRabbitMQ.RequestResponseServer.csproj` (web)
-  - `src/topic/GHLearning.EasyMassTransitRabbitMQ.TopicClient/GHLearning.EasyMassTransitRabbitMQ.TopicClient.csproj` (web)
-  - `src/topic/GHLearning.EasyMassTransitRabbitMQ.TopicMessage/GHLearning.EasyMassTransitRabbitMQ.TopicMessage.csproj` (library/app)
-  - `src/topic/GHLearning.EasyMassTransitRabbitMQ.TopicServer/GHLearning.EasyMassTransitRabbitMQ.TopicServer.csproj` (web)
-  - `tests/GHLearning.EasyMassTransitRabbitMQ.Tests/GHLearning.EasyMassTransitRabbitMQ.Tests.csproj` (tests)
+  - `src/GHLearning.MassTransitRabbitMQSample.ServiceDefaults/GHLearning.MassTransitRabbitMQSample.ServiceDefaults.csproj` (library/app)
+  - `src/direct/GHLearning.MassTransitRabbitMQSample.DirectClient/GHLearning.MassTransitRabbitMQSample.DirectClient.csproj` (web)
+  - `src/direct/GHLearning.MassTransitRabbitMQSample.DirectMessage/GHLearning.MassTransitRabbitMQSample.DirectMessage.csproj` (library/app)
+  - `src/direct/GHLearning.MassTransitRabbitMQSample.DirectServer/GHLearning.MassTransitRabbitMQSample.DirectServer.csproj` (web)
+  - `src/fanout/GHLearning.MassTransitRabbitMQSample.FanoutClient/GHLearning.MassTransitRabbitMQSample.FanoutClient.csproj` (web)
+  - `src/fanout/GHLearning.MassTransitRabbitMQSample.FanoutMessage/GHLearning.MassTransitRabbitMQSample.FanoutMessage.csproj` (library/app)
+  - `src/fanout/GHLearning.MassTransitRabbitMQSample.FanoutServer/GHLearning.MassTransitRabbitMQSample.FanoutServer.csproj` (web)
+  - `src/fault/GHLearning.MassTransitRabbitMQSample.FaultClient/GHLearning.MassTransitRabbitMQSample.FaultClient.csproj` (web)
+  - `src/fault/GHLearning.MassTransitRabbitMQSample.FaultMessage/GHLearning.MassTransitRabbitMQSample.FaultMessage.csproj` (library/app)
+  - `src/fault/GHLearning.MassTransitRabbitMQSample.FaultServer/GHLearning.MassTransitRabbitMQSample.FaultServer.csproj` (web)
+  - `src/requestResponse/GHLearning.MassTransitRabbitMQSample.RequestResponseClient/GHLearning.MassTransitRabbitMQSample.RequestResponseClient.csproj` (web)
+  - `src/requestResponse/GHLearning.MassTransitRabbitMQSample.RequestResponseMessage/GHLearning.MassTransitRabbitMQSample.RequestResponseMessage.csproj` (library/app)
+  - `src/requestResponse/GHLearning.MassTransitRabbitMQSample.RequestResponseServer/GHLearning.MassTransitRabbitMQSample.RequestResponseServer.csproj` (web)
+  - `src/topic/GHLearning.MassTransitRabbitMQSample.TopicClient/GHLearning.MassTransitRabbitMQSample.TopicClient.csproj` (web)
+  - `src/topic/GHLearning.MassTransitRabbitMQSample.TopicMessage/GHLearning.MassTransitRabbitMQSample.TopicMessage.csproj` (library/app)
+  - `src/topic/GHLearning.MassTransitRabbitMQSample.TopicServer/GHLearning.MassTransitRabbitMQSample.TopicServer.csproj` (web)
+  - `tests/GHLearning.MassTransitRabbitMQSample.Tests/GHLearning.MassTransitRabbitMQSample.Tests.csproj` (tests)
 
 ## Build and test
 

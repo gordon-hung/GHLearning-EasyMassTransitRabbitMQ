@@ -1,6 +1,6 @@
-# ghlearning-easymasstransitrabbitmq
+# ghlearning-masstransit-rabbitmq-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-easymasstransitrabbitmq/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easymasstransitrabbitmq/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easymasstransitrabbitmq)
+[![.NET](https://github.com/gordon-hung/ghlearning-masstransit-rabbitmq-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-masstransit-rabbitmq-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-masstransit-rabbitmq-sample)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -26,7 +26,7 @@ Each pattern has a **Client** (Web API that publishes), a **Server** (consumers)
 | `src/topic` | Topic exchange | `POST /api/Notifications/Group`, `/Personal` or `/Public` publishes notifications; queues bind to `Group.*`, `Personal.*`, `Public.*`. |
 | `src/requestResponse` | Request / response | `POST /api/RequestResponse` sends a request and awaits the consumer's response. |
 | `src/fault` | Retries and faults | `POST /api/Fault/Deposit/Form` sends a message whose consumer fails; after incremental retries a `Fault<T>` consumer handles it. |
-| `src/GHLearning.EasyMassTransitRabbitMQ.ServiceDefaults` | Shared | RabbitMQ connection factory and DI helpers. |
+| `src/GHLearning.MassTransitRabbitMQSample.ServiceDefaults` | Shared | RabbitMQ connection factory and DI helpers. |
 
 Consumers use incremental message retry (`UseMessageRetry`).
 
@@ -37,8 +37,8 @@ Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and RabbitMQ
 ```bash
 dotnet build
 # in two terminals, e.g. the direct sample
-dotnet run --project src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectServer
-dotnet run --project src/direct/GHLearning.EasyMassTransitRabbitMQ.DirectClient
+dotnet run --project src/direct/GHLearning.MassTransitRabbitMQSample.DirectServer
+dotnet run --project src/direct/GHLearning.MassTransitRabbitMQSample.DirectClient
 ```
 
 Watch exchanges and queues in the management UI at `http://localhost:15672`.

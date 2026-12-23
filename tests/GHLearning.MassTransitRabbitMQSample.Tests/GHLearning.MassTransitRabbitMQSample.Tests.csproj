@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RunSettingsFilePath>$(MSBuildProjectDirectory)/coverlet.runsettings</RunSettingsFilePath>
+    <!-- xUnit 測試不需要 ConfigureAwait(false)（與 xUnit1030 衝突） -->
+    <NoWarn>$(NoWarn);CA2007</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="10.1.1" />
+    <PackageReference Include="JunitXml.TestLogger" Version="8.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="NSubstitute" Version="6.2.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GHLearning.MassTransitRabbitMQSample.ServiceDefaults\GHLearning.MassTransitRabbitMQSample.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\src\direct\GHLearning.MassTransitRabbitMQSample.DirectClient\GHLearning.MassTransitRabbitMQSample.DirectClient.csproj" />
+    <ProjectReference Include="..\..\src\direct\GHLearning.MassTransitRabbitMQSample.DirectServer\GHLearning.MassTransitRabbitMQSample.DirectServer.csproj" />
+    <ProjectReference Include="..\..\src\fanout\GHLearning.MassTransitRabbitMQSample.FanoutClient\GHLearning.MassTransitRabbitMQSample.FanoutClient.csproj" />
+    <ProjectReference Include="..\..\src\fanout\GHLearning.MassTransitRabbitMQSample.FanoutServer\GHLearning.MassTransitRabbitMQSample.FanoutServer.csproj" />
+    <ProjectReference Include="..\..\src\fault\GHLearning.MassTransitRabbitMQSample.FaultClient\GHLearning.MassTransitRabbitMQSample.FaultClient.csproj" />
+    <ProjectReference Include="..\..\src\fault\GHLearning.MassTransitRabbitMQSample.FaultServer\GHLearning.MassTransitRabbitMQSample.FaultServer.csproj" />
+    <ProjectReference Include="..\..\src\requestResponse\GHLearning.MassTransitRabbitMQSample.RequestResponseClient\GHLearning.MassTransitRabbitMQSample.RequestResponseClient.csproj" />
+    <ProjectReference Include="..\..\src\requestResponse\GHLearning.MassTransitRabbitMQSample.RequestResponseServer\GHLearning.MassTransitRabbitMQSample.RequestResponseServer.csproj" />
+    <ProjectReference Include="..\..\src\topic\GHLearning.MassTransitRabbitMQSample.TopicClient\GHLearning.MassTransitRabbitMQSample.TopicClient.csproj" />
+    <ProjectReference Include="..\..\src\topic\GHLearning.MassTransitRabbitMQSample.TopicServer\GHLearning.MassTransitRabbitMQSample.TopicServer.csproj" />
+  </ItemGroup>
+
+</Project>
